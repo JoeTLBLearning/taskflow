@@ -15,7 +15,7 @@ def client():
 
 
 def test_health(client):
-    assert client.get("/health").json() == {"status": "KO"}
+    assert client.get("/health").json() == {"status": "ok"}
 
 
 def test_ready_when_redis_up(client):
