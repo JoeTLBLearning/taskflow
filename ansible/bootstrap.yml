@@ -1,0 +1,38 @@
+---
+# Prépare le poste de travail DevOps (Ubuntu sous WSL2).
+# Lancement : ansible-playbook bootstrap.yml -K   (-K demande le mot de passe sudo)
+# Idempotent : le relancer ne change rien si tout est déjà installé.
+- name: Installer les outils DevOps
+  hosts: local
+  become: true
+  vars:
+    # Lookup exécuté côté contrôleur, avant sudo : c'est ton utilisateur, pas root.
+    target_user: "{{ lookup('env', 'USER') }}"
+    kind_version: v0.25.0
+    helm_version: v3.16.4
+  roles:
+    - base
+    - docker
+    - k8s_tools
+    - terraform
+    - trivy
+
+  post_tasks:
+    - name: Lire les versions installées
+      ansible.builtin.shell: |
+        set -o pipefail
+        docker --version
+        docker compose version
+        kubectl version --client | head -1
+        helm version --short
+        kind version
+        terraform -version | head -1
+        trivy --version | head -1
+      args:
+        executable: /bin/bash
+      register: versions
+      changed_when: false
+
+    - name: Afficher les versions
+      ansible.builtin.debug:
+        var: versions.stdout_lines

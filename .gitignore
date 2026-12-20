@@ -1,0 +1,11 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+# Terraform : le state et les providers ne vont jamais dans Git
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars

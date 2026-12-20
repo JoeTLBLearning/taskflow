@@ -1,0 +1,16 @@
+---
+- name: Ajouter le dépôt APT de HashiCorp (avec sa clé GPG)
+  ansible.builtin.deb822_repository:
+    name: hashicorp
+    types: deb
+    uris: https://apt.releases.hashicorp.com
+    suites: "{{ ansible_distribution_release }}"
+    components: main
+    architectures: amd64
+    signed_by: https://apt.releases.hashicorp.com/gpg
+
+- name: Installer Terraform
+  ansible.builtin.apt:
+    name: terraform
+    state: present
+    update_cache: true

@@ -1,0 +1,15 @@
+---
+- name: Ajouter le dépôt APT de Trivy (avec sa clé GPG)
+  ansible.builtin.deb822_repository:
+    name: trivy
+    types: deb
+    uris: https://aquasecurity.github.io/trivy-repo/deb
+    suites: generic
+    components: main
+    signed_by: https://aquasecurity.github.io/trivy-repo/deb/public.key
+
+- name: Installer Trivy (scanner de vulnérabilités)
+  ansible.builtin.apt:
+    name: trivy
+    state: present
+    update_cache: true

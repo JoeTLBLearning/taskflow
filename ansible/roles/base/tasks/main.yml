@@ -1,0 +1,25 @@
+---
+- name: Installer les paquets de base
+  ansible.builtin.apt:
+    name:
+      - ca-certificates
+      - curl
+      - gnupg
+      - git
+      - unzip
+      - make
+      - jq
+      - tree
+      - htop
+      - python3-venv
+      - python3-pip
+      - python3-debian  # requis par deb822_repository
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Créer le dossier des clés APT
+  ansible.builtin.file:
+    path: /etc/apt/keyrings
+    state: directory
+    mode: "0755"
